@@ -128,13 +128,22 @@ the lid closed. Leave it plugged in and on a wired or stable Wi-Fi network.
 
 ### Alternative: deploy with Docker (from your own machine, over ssh)
 
+The commands below use `ubuntu-server`, a host alias in your `~/.ssh/config`:
+
+```
+Host ubuntu-server
+    HostName <server-ip>
+    User <your-user>
+    IdentityFile ~/.ssh/<your-key>
+```
+
 One-time server setup (installs Docker and Compose, adds your user to the
 `docker` group, keeps the laptop awake with the lid closed, and disables the
 old systemd service if it was installed):
 
 ```bash
-scp deploy/docker-server-setup.sh user@server:
-ssh -t user@server 'sudo ./docker-server-setup.sh'   # then reconnect ssh
+scp deploy/docker-server-setup.sh ubuntu-server:
+ssh -t ubuntu-server 'sudo ./docker-server-setup.sh'   # then reconnect ssh
 ```
 
 First deploy, run on your machine from the project folder. It copies the code
@@ -143,12 +152,12 @@ copies a snapshot of your local `jairbet.db` with `--with-db`, then builds and
 starts the container:
 
 ```bash
-./deploy/docker-deploy.sh user@server --with-db
+./deploy/docker-deploy.sh ubuntu-server --with-db
 ```
 
-**Update:** `./deploy/docker-deploy.sh user@server` (keeps `.env` and data).
+**Update:** `./deploy/docker-deploy.sh ubuntu-server` (keeps `.env` and data).
 
-On the server (`cd ~/jairbet`):
+On the server (`ssh ubuntu-server`, then `cd ~/jairbet`):
 
 | Task | Command |
 |---|---|
